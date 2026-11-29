@@ -70,7 +70,24 @@
   </defs></svg>
   <header class="header">
     <div class="brand"><span class="brand-mark"><svg><use href="#i-book"/></svg></span><div><h1>rayapustikaN</h1><p>File catalogue</p></div></div>
-    <a id="add-files" class="button primary" href="https://github.com/OWNER/REPO" target="_blank" rel="noopener noreferrer"><svg><use href="#i-plus"/></svg>Add files</a>
+    <select id="upload-folder" class="button primary"
+        aria-label="Add files to a folder" title="Choose an upload folder"
+        onchange="if (this.value) {
+          const owner = location.hostname.split('.')[0];
+          const project = location.pathname.split('/')[1];
+          const base = location.hostname.endsWith('.github.io') &amp;&amp; project
+            ? 'https://github.com/' + owner + '/' + project : 'https://github.com/ShivaPrasadAcharya/rayapustikatemplate';
+          window.open(base + '/' + this.value, '_blank', 'noopener,noreferrer');
+          this.selectedIndex = 0;
+        }">
+      <option value="">Add files</option>
+      <option value="upload/main/Files/docs">Files/docs</option>
+      <option value="upload/main/Files/images">Files/images</option>
+      <option value="upload/main/Files/pdf">Files/pdf</option>
+      <option value="upload/main/Files/powerpoints">Files/powerpoints</option>
+      <option value="upload/main/Files/spreadsheet">Files/spreadsheet</option>
+      <option value="upload/main/Files/video">Files/video</option>
+    </select>
   </header>
   <div class="workspace">
     <aside class="sidebar" aria-label="Filter by folder">
